@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Runner Sign Rental Forms</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        /* Custom styling for the "Big Letters" effect */
+        .big-text-input {
+            font-size: 1.5rem; /* Larger font size */
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            min-height: 4rem; /* Ensure visual height for 2 lines of text */
+        }
+        /* Class for the line container when Big Letters are active (consumes 2 slots) */
+        .big-line-active {
+            min-height: 8rem; /* Visually doubles the height of a regular line block */
+            align-items: center; /* Center content vertically */
+            /* Add visual distinction */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto space-y-12">
+
+        <!-- Header and Mailto Warning -->
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl shadow-lg" role="alert">
+            <p class="font-bold text-lg">Submission Notice</p>
+            <p class="text-sm mt-1">
+                **Submission Method:** The 'Submit' button uses the **'mailto:' protocol**. This will open your customer's default email program (like Outlook or Gmail) with the form data pre-filled, addressed to: 
+                <span class="font-bold text-red-900">roadrunnersignrental@gmail.com</span>.
+            </p>
+        </div>
+
+        <h1 class="text-3xl font-extrabold text-gray-800 text-center border-b-2 border-indigo-200 pb-4">Customer Sign Order Specification</h1>
+
+        <!-- Form 1: 6 Lines (Default 16 chars, Big 10 chars) -->
+        <div id="form1-container" class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500">
+            <header class="mb-6 border-b pb-4 text-center">
+                <!-- Logo Display - Linked to the uploaded image -->
+                <img src="uploaded:FB_IMG_1763589107369.jpg-fe16d2a8-761e-4f00-b6c6-c9d95493a6a6" 
+                     alt="Road Runner Sign Rental Logo" 
+                     class="mx-auto h-16 w-auto object-contain mb-4 rounded-lg shadow-inner border border-gray-100 p-1">
+                <h2 class="text-2xl font-bold text-gray-700">Form 1: Product Specifications (Total 6 Slots)</h2>
+                <p class="text-sm text-gray-500 mt-2">
+                    Default: 16 characters (1 slot). Big Letters: 10 characters, **consumes 2 slots**.
+                </p>
+            </header>
+
+            <!-- Form element using mailto: -->
+            <form id="form1" class="space-y-4" action="mailto:roadrunnersignrental@gmail.com?subject=Form%201%20Submission" method="post" enctype="text/plain">
+                
+                <!-- Lines Generation for Form 1 -->
+                <div id="form1-lines">
+                    <script>
+                        // These variables are used by the JavaScript script below to generate the line elements
+                        const form1MaxLines = 6;
+                        const form1DefaultChar = 16;
+                        const form1BigChar = 10;
+                        const form1Html = [];
+
+                        for (let i = 1; i <= form1MaxLines; i++) {
+                            form1Html.push(`
+                                <div class="form-line-container flex items-start space-x-3 transition-all duration-300 rounded-lg p-2 border border-gray-100 bg-gray-50" 
+                                     id="form1-line-container-${i}" data-line-index="${i}">
+                                    
+                                    <!-- Checkbox Column -->
+                                    <div class="flex-shrink-0 pt-2">
+                                        <input type="checkbox" id="form1-big-${i}" name="form1_line_${i}_big_letters" value="Yes" 
+                                               class="h-5 w-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 line-checkbox" data-form="form1">
+                                        <label for="form1-big-${i}" class="block text-xs text-gray-500 mt-1">Big</label>
+                                    </div>
+                                    
+                                    <!-- Input Field Column -->
+                                    <div class="flex-grow flex flex-col justify-center">
+                                        <label for="form1-line-${i}" class="block text-sm font-medium text-gray-700">Line ${i}</label>
+                                        <input type="text" id="form1-line-${i}" name="form1_line_${i}" 
+                                               data-default-max="${form1DefaultChar}" data-big-max="${form1BigChar}"
+                                               class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm h-10 line-input"
+                                               placeholder="Max ${form1DefaultChar} characters">
+                                    </div>
+                                    
+                                    <!-- Counter Column -->
+                                    <div class="flex-shrink-0 pt-6 text-right w-16">
+                                        <span id="form1-counter-${i}" class="text-xs font-mono text-gray-500">0/${form1DefaultChar}</span>
+                                    </div>
+                                </div>
+                            `);
+                        }
+                        document.write(form1Html.join(''));
+                    </script>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out transform hover:scale-[1.01] active:scale-[0.99]">
+                        Submit Form 1 (Will Open Email Client)
+                    </button>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- Form 2: 7 Lines (Default 18 chars, Big 10 chars) -->
+        <div id="form2-container" class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border-t-4 border-purple-500">
+            <header class="mb-6 border-b pb-4 text-center">
+                <!-- Logo Display - Linked to the uploaded image -->
+                <img src="uploaded:FB_IMG_1763589107369.jpg-fe16d2a8-761e-4f00-b6c6-c9d95493a6a6" 
+                     alt="Road Runner Sign Rental Logo" 
+                     class="mx-auto h-16 w-auto object-contain mb-4 rounded-lg shadow-inner border border-gray-100 p-1">
+                <h2 class="text-2xl font-bold text-gray-700">Form 2: Custom Request (Total 7 Slots)</h2>
+                <p class="text-sm text-gray-500 mt-2">
+                    Default: 18 characters (1 slot). Big Letters: 10 characters, **consumes 2 slots**.
+                </p>
+            </header>
+
+            <!-- Form element using mailto: -->
+            <form id="form2" class="space-y-4" action="mailto:roadrunnersignrental@gmail.com?subject=Form%202%20Submission" method="post" enctype="text/plain">
+                
+                <!-- Lines Generation for Form 2 -->
+                <div id="form2-lines">
+                    <script>
+                        // These variables are used by the JavaScript script below to generate the line elements
+                        const form2MaxLines = 7;
+                        const form2DefaultChar = 18;
+                        const form2BigChar = 10;
+                        const form2Html = [];
+
+                        for (let i = 1; i <= form2MaxLines; i++) {
+                            form2Html.push(`
+                                <div class="form-line-container flex items-start space-x-3 transition-all duration-300 rounded-lg p-2 border border-gray-100 bg-gray-50" 
+                                     id="form2-line-container-${i}" data-line-index="${i}">
+                                    
+                                    <!-- Checkbox Column -->
+                                    <div class="flex-shrink-0 pt-2">
+                                        <input type="checkbox" id="form2-big-${i}" name="form2_line_${i}_big_letters" value="Yes" 
+                                               class="h-5 w-5 text-purple-600 border-gray-300 rounded focus:ring-purple-500 line-checkbox" data-form="form2">
+                                        <label for="form2-big-${i}" class="block text-xs text-gray-500 mt-1">Big</label>
+                                    </div>
+                                    
+                                    <!-- Input Field Column -->
+                                    <div class="flex-grow flex flex-col justify-center">
+                                        <label for="form2-line-${i}" class="block text-sm font-medium text-gray-700">Line ${i}</label>
+                                        <input type="text" id="form2-line-${i}" name="form2_line_${i}" 
+                                               data-default-max="${form2DefaultChar}" data-big-max="${form2BigChar}"
+                                               class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-purple-500 focus:border-purple-500 sm:text-sm h-10 line-input"
+                                               placeholder="Max ${form2DefaultChar} characters">
+                                    </div>
+                                    
+                                    <!-- Counter Column -->
+                                    <div class="flex-shrink-0 pt-6 text-right w-16">
+                                        <span id="form2-counter-${i}" class="text-xs font-mono text-gray-500">0/${form2DefaultChar}</span>
+                                    </div>
+                                </div>
+                            `);
+                        }
+                        document.write(form2Html.join(''));
+                    </script>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-xl text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-150 ease-in-out transform hover:scale-[1.01] active:scale-[0.99]">
+                        Submit Form 2 (Will Open Email Client)
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Core Function to Update Visuals and Constraints for a Single Line ---
+            function updateLineVisuals(input, charCounter, isBig, bigChar, defaultChar) {
+                const container = input.closest('.form-line-container');
+                const currentMaxLength = isBig ? bigChar : defaultChar;
+                
+                // 1. Set Max Length
+                input.maxLength = currentMaxLength;
+
+                // 2. Adjust Visuals
+                if (isBig) {
+                    // Apply big-letter styles (visual consumption of 2 lines)
+                    container.classList.add('bg-indigo-50', 'shadow-md', 'big-line-active');
+                    input.classList.add('big-text-input');
+                    input.classList.remove('h-10');
+                } else {
+                    // Apply regular styles
+                    container.classList.remove('bg-indigo-50', 'shadow-md', 'big-line-active');
+                    input.classList.remove('big-text-input');
+                    input.classList.add('h-10');
+                }
+
+                // 3. Update counter (and truncate if necessary)
+                if (input.value.length > currentMaxLength) {
+                    input.value = input.value.substring(0, currentMaxLength);
+                }
+                charCounter.textContent = `${input.value.length}/${currentMaxLength}`;
+            }
+
+            // --- Main Function to Handle Slot Consumption and Disabling ---
+            function updateFormState(formId, maxLines, defaultChar, bigChar) {
+                // The current slot index the form is processing (1-based)
+                let currentSlot = 1;
+
+                // Loop through all physical line elements
+                for (let i = 1; i <= maxLines; i++) {
+                    const container = document.getElementById(`${formId}-line-container-${i}`);
+                    const input = container.querySelector('.line-input');
+                    const checkbox = container.querySelector('.line-checkbox');
+                    const charCounter = document.getElementById(`${formId}-counter-${i}`);
+                    
+                    if (!container) continue;
+
+                    // --- Step 1: Default Reset State ---
+                    // Make sure the line is enabled and visible unless consumed by a PREVIOUS line
+                    container.style.display = 'flex';
+                    input.disabled = false;
+                    checkbox.disabled = false;
+                    container.classList.remove('opacity-50', 'bg-gray-200');
+
+
+                    // --- Step 2: Check for Consumption from Previous Line (or if slots are used up) ---
+                    if (currentSlot > maxLines) {
+                        // This line is beyond the form's capacity due to prior Big selections
+                        input.value = '';
+                        input.disabled = true;
+                        checkbox.checked = false;
+                        checkbox.disabled = true;
+                        container.style.display = 'none'; // Hide the consumed line entirely
+                        charCounter.textContent = 'CONSUMED';
+                        continue; // Skip to the next line
+                    }
+
+
+                    // --- Step 3: Apply Current Line Logic ---
+                    const isBig = checkbox.checked;
+
+                    if (isBig) {
+                        // A Big line uses 2 slots: current slot (i) and the next slot (i+1)
+                        
+                        if (currentSlot + 1 > maxLines) {
+                            // If Big selection overflows, revert this line to regular and warn
+                            checkbox.checked = false;
+                            
+                            // NOTE: Use console.error instead of alert() to avoid interrupting user flow in an iframe
+                            console.error(`Line ${i} on Form ${formId.slice(-1)} cannot be 'Big Letters' as it would exceed the form's total capacity of ${maxLines} slots.`);
+                            
+                            updateLineVisuals(input, charCounter, false, bigChar, defaultChar);
+                            currentSlot += 1;
+                            continue;
+                        }
+
+                        // Visually update current line to Big
+                        updateLineVisuals(input, charCounter, true, bigChar, defaultChar);
+
+                        // Disable and hide the next sequential line, as it is consumed
+                        const nextIndex = i + 1;
+                        if (nextIndex <= maxLines) {
+                            const nextContainer = document.getElementById(`${formId}-line-container-${nextIndex}`);
+                            if (nextContainer) {
+                                // Find the input/checkbox of the consumed line to clear and disable
+                                const nextInput = nextContainer.querySelector('.line-input');
+                                const nextCheckbox = nextContainer.querySelector('.line-checkbox');
+                                const nextCounter = document.getElementById(`${formId}-counter-${nextIndex}`);
+
+                                nextInput.value = ''; // Clear content of consumed slot
+                                nextInput.disabled = true;
+                                nextCheckbox.checked = false;
+                                nextCheckbox.disabled = true;
+                                nextContainer.style.display = 'none'; // Hide the consumed line
+                                nextCounter.textContent = 'CONSUMED';
+                            }
+                        }
+
+                        currentSlot += 2; // Move 2 slots forward
+
+                    } else {
+                        // Regular line uses 1 slot
+                        updateLineVisuals(input, charCounter, false, bigChar, defaultChar);
+                        currentSlot += 1;
+                    }
+                }
+            }
+            
+            // --- Event Listeners and Initialization ---
+            
+            const form1 = { id: 'form1', maxLines: 6, defaultChar: 16, bigChar: 10 };
+            const form2 = { id: 'form2', maxLines: 7, defaultChar: 18, bigChar: 10 };
+
+            function initializeForm(form) {
+                const checkboxes = document.querySelectorAll(`#${form.id} .line-checkbox`);
+                const inputs = document.querySelectorAll(`#${form.id} .line-input`);
+
+                // Add listener to all checkboxes to trigger state update
+                checkboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', () => {
+                        updateFormState(form.id, form.maxLines, form.defaultChar, form.bigChar);
+                    });
+                });
+                
+                // Add listener to all inputs for character counting
+                inputs.forEach(input => {
+                    const lineIndex = input.closest('.form-line-container').dataset.lineIndex;
+                    const charCounter = document.getElementById(`${form.id}-counter-${lineIndex}`);
+                    
+                    input.addEventListener('input', () => {
+                        // Re-run visuals/counter update (this also handles truncation)
+                        const checkbox = input.closest('.form-line-container').querySelector('.line-checkbox');
+                        updateLineVisuals(input, charCounter, checkbox.checked, form.bigChar, form.defaultChar);
+                    });
+                });
+                
+                // Initial state setup
+                updateFormState(form.id, form.maxLines, form.defaultChar, form.bigChar);
+            }
+
+            // Initialize both forms
+            initializeForm(form1);
+            initializeForm(form2);
+        });
+    </script>
+</body>
+</html>
+
